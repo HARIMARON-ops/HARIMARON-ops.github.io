@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satoshi Harima | Portfolio</title>
+    <!-- Tailwind CSSの読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter & Noto Sans JP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome (アイコン用) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        background: '#FAFAFA',
+                        surface: '#FFFFFF',
+                        primary: '#111827',
+                        secondary: '#6B7280',
+                        accent: '#2563EB', // 知的なブルーをアクセントに
+                        border: '#E5E7EB',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-primary font-sans antialiased selection:bg-accent selection:text-white">
+
+    <!-- ナビゲーションバー (ガラスモーフィズム効果) -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-white/80 backdrop-blur-md border-b border-border transition-all">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="font-mono text-sm font-semibold tracking-tight flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+                <span>satoshi.harima</span>
+            </a>
+
+            <!-- PC用メニュー -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-secondary">
+                <a href="#about" class="hover:text-primary transition-colors">About</a>
+                <a href="#skills" class="hover:text-primary transition-colors">Skills</a>
+                <a href="#works" class="hover:text-primary transition-colors">Works</a>
+                <a href="#contact" class="px-4 py-2 rounded-full bg-primary text-white hover:bg-gray-800 transition-all text-xs">Contact</a>
+            </nav>
+
+            <!-- モバイルメニューボタン -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-secondary hover:text-primary focus:outline-none" aria-label="メニューを開く">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- モバイル用ドロップダウンメニュー -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-border px-6 py-4 space-y-3">
+            <a href="#about" class="block text-sm font-medium text-secondary hover:text-primary py-1">About</a>
+            <a href="#skills" class="block text-sm font-medium text-secondary hover:text-primary py-1">Skills</a>
+            <a href="#works" class="block text-sm font-medium text-secondary hover:text-primary py-1">Works</a>
+            <a href="#contact" class="block text-sm font-medium text-accent py-1">Contact</a>
+        </div>
+    </header>
+
+    <main class="pt-16">
+        <!-- Hero セクション -->
+        <section class="max-w-5xl mx-auto px-6 py-24 md:py-36 flex flex-col justify-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-border text-xs font-mono text-secondary w-fit mb-6 shadow-sm">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                Available for Learning & Projects
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-primary leading-tight mb-4">
+                Satoshi Harima
+                <span class="block text-lg sm:text-2xl font-normal text-secondary mt-2">播磨 聡士 — 20歳 / Python & AI Enthusiast</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-secondary max-w-2xl leading-relaxed mt-4 mb-10">
+                コードを書く楽しさを原動力に、PythonとAI技術を活用した課題解決に挑戦中。
+                「趣味をプロの仕事へ」を掲げ、シンプルで実用的なプロダクト開発を目指しています。
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#works" class="px-6 py-3 rounded-xl bg-primary text-white text-sm font-medium hover:bg-gray-800 transition-all shadow-sm flex items-center gap-2">
+                    <span>制作実績を見る</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <a href="#about" class="px-6 py-3 rounded-xl bg-white border border-border text-primary text-sm font-medium hover:bg-gray-50 transition-all">
+                    プロフィール詳細
+                </a>
+            </div>
+        </section>
+
+        <!-- 区切り線 -->
+        <div class="max-w-5xl mx-auto px-6"><hr class="border-border"></div>
+
+        <!-- About セクション -->
+        <section id="about" class="max-w-5xl mx-auto px-6 py-24">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+                <div class="md:col-span-4">
+                    <span class="font-mono text-xs uppercase tracking-widest text-accent font-semibold">01 / About</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold mt-2">私について</h2>
+                </div>
+
+                <div class="md:col-span-8 space-y-6 text-secondary leading-relaxed">
+                    <p>
+                        はじめまして、現在20歳の<strong class="text-primary font-medium">播磨 聡士（はりま さとし）</strong>です。
+                        プログラミングの「自分のアイデアをコード一つで形にできる面白さ」に魅了され、日々開発スキルを磨いています。
+                    </p>
+                    <p>
+                        現在は主に <strong class="text-primary font-medium">Python</strong> を軸に、生成AI（LLM）のAPI連携や業務自動化スクリプトの開発に取り組んでいます。趣味としての探求心を大切にしながら、実社会で価値を提供できるエンジニア・クリエイターとしてのキャリアを築くことが目標です。
+                    </p>
+
+                    <!-- コードブロック風のステータスカード（遊び心と技術感の演出） -->
+                    <div class="bg-white border border-border rounded-2xl p-5 font-mono text-xs sm:text-sm text-gray-700 shadow-sm mt-6 overflow-x-auto">
+                        <div class="flex items-center gap-1.5 mb-3 pb-2 border-b border-gray-100">
+                            <span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>
+                            <span class="ml-2 text-gray-400 text-xs">profile.py</span>
+                        </div>
+                        <pre class="leading-relaxed"><code><span class="text-blue-600">class</span> <span class="text-emerald-600">SatoshiHarima</span>:
+    <span class="text-blue-600">def</span> <span class="text-purple-600">__init__</span>(self):
+        self.age = <span class="text-amber-600">20</span>
+        self.focus = [<span class="text-emerald-600">"Python"</span>, <span class="text-emerald-600">"AI Integration"</span>, <span class="text-emerald-600">"Web Dev"</span>]
+        self.mindset = <span class="text-emerald-600">"Enjoy coding, build for work."</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 区切り線 -->
+        <div class="max-w-5xl mx-auto px-6"><hr class="border-border"></div>
+
+        <!-- Skills セクション -->
+        <section id="skills" class="max-w-5xl mx-auto px-6 py-24">
+            <div class="mb-12">
+                <span class="font-mono text-xs uppercase tracking-widest text-accent font-semibold">02 / Skills & Interests</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-2">技術スタック・学習領域</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- スキルカード 1: Python -->
+                <div class="bg-white border border-border rounded-2xl p-6 hover:border-gray-400 transition-all shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-accent flex items-center justify-center mb-5 text-lg">
+                            <i class="fa-brands fa-python"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Python 開発</h3>
+                        <p class="text-sm text-secondary leading-relaxed">
+                            スクレイピングによる情報収集、データ処理、日常タスクの自動化スクリプト作成など、実用的なツール開発を行っています。
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100 flex flex-wrap gap-2 font-mono text-xs text-secondary">
+                        <span class="px-2.5 py-1 bg-gray-100 rounded-md">Python 3</span>
+                        <span class="px-2.5 py-1 bg-gray-100 rounded-md">Automation</span>
+                        <span class="px-2.5 py-1 bg-gray-100 rounded-md">Pandas</span>
+                    </div>
+                </div>
+
+                <!-- スキルカード 2: AI活用 -->
+                <div class="bg-white border border-border rounded-2xl p-6 hover:border-gray-400 transition-all shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5 text-lg">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">AI / LLM 活用</h3>
+                        <p class="text-sm text-secondary leading-relaxed">
+                            プロンプトエンジニアリングや各種AI APIの組み込みを通じ、文章要約・自動応答・開発効率化の仕組みを探求しています。
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100 flex flex-wrap gap-2 font-mono text-xs text-secondary">
+                        <span class="px-2.5 py-1 bg-gray-100 rounded-md">LLM API</span>
+                        <span class="px-2.5 py-1 bg-gray-100 rounded-md">Prompting</span>
+                        <span class="px-2.5 py-1 bg-gray-100 rounded-md">AI Workflow</span>
+                    </div>
+                </div>
+
+                <!-- スキルカード 3: Web基礎 -->
+                <div class="bg-white border border-border rounded-2xl p-6 hover:border-gray-400 transition-all shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-gray-100 text-primary flex items-center justify-center mb-5 text-lg">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Webフロントエンド</h3>
+                        <p class="text-sm text-secondary leading-relaxed">
+                            作成したPythonやAIツールを誰でも使いやすい形（Webアプリ）で届けるため、HTML/CSS/JSによるUI構築を学んでいます。
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100 flex flex-wrap gap-2 font-mono text-xs text-secondary">
+                        <span class="px-2.5 py-1 bg-gray-100 rounded-md">HTML / CSS</span>
+                        <span class="px-2.5 py-1 bg-gray-100 rounded-md">JavaScript</span>
+                        <span class="px-2.5 py-1 bg-gray-100 rounded-md">Git / GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 区切り線 -->
+        <div class="max-w-5xl mx-auto px-6"><hr class="border-border"></div>
+
+        <!-- Works セクション -->
+        <section id="works" class="max-w-5xl mx-auto px-6 py-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-accent font-semibold">03 / Works</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold mt-2">制作物・プロジェクト</h2>
+                </div>
+                <p class="text-xs text-secondary">※カードをクリックすると詳細を確認できます</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- プロジェクト 1 (サンプル) -->
+                <article onclick="openProjectModal(0)" class="group cursor-pointer bg-white border border-border rounded-2xl overflow-hidden hover:border-gray-400 transition-all shadow-sm">
+                    <div class="aspect-video bg-gray-50 border-b border-border flex items-center justify-center p-8 relative overflow-hidden">
+                        <div class="text-center transform group-hover:scale-105 transition-transform duration-300">
+                            <i class="fa-solid fa-robot text-3xl text-accent mb-3"></i>
+                            <div class="font-mono text-xs text-secondary">AI Summary & News Bot</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-accent">Python / AI API</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-primary transition-colors"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-accent transition-colors">AI ニュース自動要約ツール（構想・試作）</h3>
+                        <p class="text-sm text-secondary line-clamp-2">
+                            指定したWebサイトから最新記事を取得し、AI APIを用いて3行で分かりやすく要約・通知するPythonスクリプト。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- プロジェクト 2 (このポートフォリオ自身) -->
+                <article onclick="openProjectModal(1)" class="group cursor-pointer bg-white border border-border rounded-2xl overflow-hidden hover:border-gray-400 transition-all shadow-sm">
+                    <div class="aspect-video bg-gray-50 border-b border-border flex items-center justify-center p-8 relative overflow-hidden">
+                        <div class="text-center transform group-hover:scale-105 transition-transform duration-300">
+                            <i class="fa-solid fa-layer-group text-3xl text-primary mb-3"></i>
+                            <div class="font-mono text-xs text-secondary">satoshi.harima Portfolio</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-emerald-600">HTML / Tailwind CSS / JS</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-primary transition-colors"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-accent transition-colors">ミニマル・ポートフォリオサイト</h3>
+                        <p class="text-sm text-secondary line-clamp-2">
+                            白を基調としたクリーンなデザインを意識して制作した自身のWebサイト。レスポンシブ対応とシンプルさを重視。
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 区切り線 -->
+        <div class="max-w-5xl mx-auto px-6"><hr class="border-border"></div>
+
+        <!-- Contact セクション -->
+        <section id="contact" class="max-w-5xl mx-auto px-6 py-24">
+            <div class="bg-white border border-border rounded-3xl p-8 sm:p-12 text-center shadow-sm">
+                <span class="font-mono text-xs uppercase tracking-widest text-accent font-semibold">04 / Contact</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-4">お問い合わせ・SNS</h2>
+                <p class="text-sm sm:text-base text-secondary max-w-lg mx-auto mb-8 leading-relaxed">
+                    開発のご相談、学習仲間としての交流、インターンや案件のお声がけなど、お気軽にご連絡ください。
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <!-- メールアドレスコピー機能 -->
+                    <button onclick="copyEmail()" class="px-6 py-3 rounded-xl bg-primary text-white text-sm font-medium hover:bg-gray-800 transition-all flex items-center gap-2 shadow-sm">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span id="copy-btn-text">メールアドレスをコピー</span>
+                    </button>
+
+                    <!-- GitHub リンク (仮) -->
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-white border border-border text-primary text-sm font-medium hover:bg-gray-50 transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-github text-lg"></i>
+                        <span>GitHub</span>
+                    </a>
+
+                    <!-- X (Twitter) リンク (仮) -->
+                    <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-white border border-border text-primary text-sm font-medium hover:bg-gray-50 transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-x-twitter text-lg"></i>
+                        <span>X (Twitter)</span>
+                    </a>
+                </div>
+                <!-- コピー完了通知メッセージ -->
+                <p id="copy-feedback" class="text-xs text-emerald-600 font-medium mt-3 opacity-0 transition-opacity duration-300">
+                    ※サンプルアドレス (satoshi.harima@example.com) をクリップボードにコピーしました！
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="border-t border-border py-8 text-center text-xs text-secondary">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Satoshi Harima. All rights reserved.</p>
+            <p class="font-mono">Built with Clean Code & Curiosity.</p>
+        </div>
+    </footer>
+
+    <!-- プロジェクト詳細モーダル -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4" onclick="closeProjectModal(event)">
+        <div class="bg-white border border-border rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 text-secondary hover:text-primary flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-tag" class="font-mono text-xs text-accent font-medium"></span>
+            <h3 id="modal-title" class="text-xl font-bold mt-1 mb-4"></h3>
+            <p id="modal-desc" class="text-sm text-secondary leading-relaxed mb-6"></p>
+            
+            <div class="bg-gray-50 border border-border rounded-xl p-4 mb-6">
+                <h4 class="text-xs font-bold text-primary uppercase tracking-wider mb-2">工夫したポイント・学び</h4>
+                <p id="modal-point" class="text-xs text-secondary leading-relaxed"></p>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="closeProjectModal()" class="px-5 py-2 rounded-lg bg-primary text-white text-xs font-medium hover:bg-gray-800 transition-colors">
+                    閉じる
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- インタラクション用 JavaScript -->
+    <script>
+        // 1. モバイルメニューの開閉制御
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // モバイルメニュー内のリンクをクリックしたらメニューを閉じる
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. プロジェクト詳細モーダルのデータと制御
+        const projectsData = [
+            {
+                tag: "Python / AI API / Automation",
+                title: "AI ニュース自動要約ツール",
+                desc: "日々の情報収集を効率化するために設計したPythonプログラムです。特定のWebページからテキストを抽出し、生成AIのAPIに投げることで重要ポイントを3行に要約します。",
+                point: "APIキーの安全な管理方法（環境変数の利用）や、AIから安定したフォーマットで回答を引き出すプロンプト設計を学びました。今後はこの枠組みを拡張して独自のAIツールを開発予定です。"
+            },
+            {
+                tag: "HTML5 / Tailwind CSS / Vanilla JS",
+                title: "ミニマル・ポートフォリオサイト",
+                desc: "自身のスキルや制作実績を分かりやすく伝えるために作成したWebサイトです。情報を整理し、余白とタイポグラフィを活かした白基調のデザインを採用しました。",
+                point: "スマートフォンでもPCでも崩れないレスポンシブデザインと、JavaScriptを用いたモーダルウィンドウの実装により、シンプルながら動きのあるUIを実現しました。"
+            }
+        ];
+
+        const modal = document.getElementById('project-modal');
+        const modalTag = document.getElementById('modal-tag');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalPoint = document.getElementById('modal-point');
+
+        function openProjectModal(index) {
+            const data = projectsData[index];
+            modalTag.textContent = data.tag;
+            modalTitle.textContent = data.title;
+            modalDesc.textContent = data.desc;
+            modalPoint.textContent = data.point;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // 背景スクロール防止
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // 3. メールアドレスのクリップボードコピー機能（iFrame環境でも動作する方式）
+        function copyEmail() {
+            const dummyEmail = "satoshi.harima@example.com";
+            const tempInput = document.createElement("input");
+            tempInput.value = dummyEmail;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            // フィードバック表示
+            const feedback = document.getElementById('copy-feedback');
+            const btnText = document.getElementById('copy-btn-text');
+            
+            feedback.classList.remove('opacity-0');
+            btnText.textContent = "コピー完了！";
+
+            setTimeout(() => {
+                feedback.classList.add('opacity-0');
+                btnText.textContent = "メールアドレスをコピー";
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
